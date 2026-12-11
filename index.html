@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101411">
+  <title>GymCore — Tu entrenamiento, organizado</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" data-page="dashboard">
+        <span class="brand-mark">G</span><span>gym<span class="brand-accent">core</span></span>
+      </a>
+      <div class="sidebar-label">MENÚ PRINCIPAL</div>
+      <nav class="nav-list" aria-label="Navegación principal">
+        <button class="nav-item active" data-page="dashboard"><span>▦</span>Resumen</button>
+        <button class="nav-item" data-page="routines"><span>▤</span>Mis rutinas</button>
+        <button class="nav-item" data-page="workout"><span>◉</span>Entrenamiento</button>
+        <button class="nav-item" data-page="planner"><span>▦</span>Plan semanal</button>
+        <button class="nav-item" data-page="library"><span>⌕</span>Biblioteca</button>
+        <button class="nav-item" data-page="progress"><span>↗</span>Mi progreso</button>
+        <button class="nav-item" data-page="nutrition"><span>♡</span>Nutrición</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-label">PREFERENCIAS</div>
+        <button class="nav-item" data-page="profile"><span>⚙</span>Perfil y ajustes</button>
+        <div class="sidebar-tip"><span class="tip-icon">✦</span><p>La constancia se construye un día a la vez.</p></div>
+        <div class="user-mini">
+          <div class="avatar" id="sideAvatar">U</div>
+          <div><strong id="sideName">Usuario</strong><small>Mi espacio</small></div>
+          <button class="icon-btn" data-page="profile" aria-label="Editar perfil">···</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu icon-btn" id="menuToggle" aria-label="Abrir menú">☰</button>
+        <div class="breadcrumb"><span>GYMCORE</span><b>/</b><strong id="pageCrumb">Resumen</strong></div>
+        <div class="top-actions">
+          <span class="today-label" id="todayLabel"></span>
+          <button class="icon-btn theme-toggle" id="themeToggle" aria-label="Cambiar tema">☼</button>
+          <div class="avatar small-avatar" id="topAvatar">U</div>
+        </div>
+      </header>
+
+      <section class="page active" id="page-dashboard">
+        <div class="welcome-row">
+          <div>
+            <p class="eyebrow">TU ESPACIO DE ENTRENAMIENTO</p>
+            <h1>Vamos paso a paso, <span id="welcomeName">atleta</span><span class="accent-dot">.</span></h1>
+            <p class="muted">Organiza tus sesiones y observa tu progreso con calma.</p>
+          </div>
+          <button class="btn btn-primary" data-page="workout">＋ Iniciar sesión</button>
+        </div>
+        <div class="hero-card">
+          <div class="hero-copy">
+            <span class="pill pill-green">TU SEMANA</span>
+            <h2>El progreso también está<br>en la constancia.</h2>
+            <p>Un registro a la vez. Tu historial te ayuda a reconocer lo que vas construyendo.</p>
+            <button class="btn btn-light" data-page="planner">Ver planificación <span>→</span></button>
+          </div>
+          <div class="hero-art">
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <div class="hero-dumbbell">✣</div>
+            <div class="hero-stat"><strong id="weekCount">0</strong><span>sesiones<br>esta semana</span></div>
+          </div>
+        </div>
+        <div class="section-heading">
+          <div><p class="eyebrow">VISTA GENERAL</p><h2>Tu actividad</h2></div>
+          <span class="muted tiny">Datos guardados en este dispositivo</span>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-icon purple">◉</div><span class="stat-label">Sesiones registradas</span><strong id="statSessions">0</strong><small>En total</small></article>
+          <article class="stat-card"><div class="stat-icon green">↗</div><span class="stat-label">Esta semana</span><strong id="statWeek">0</strong><small>Sesiones completadas</small></article>
+          <article class="stat-card"><div class="stat-icon orange">◷</div><span class="stat-label">Tiempo registrado</span><strong id="statMinutes">0 <em>min</em></strong><small>Tiempo acumulado</small></article>
+          <article class="stat-card"><div class="stat-icon blue">✦</div><span class="stat-label">Rutinas guardadas</span><strong id="statRoutines">0</strong><small>Listas para usar</small></article>
+        </div>
+        <div class="dashboard-grid">
+          <article class="panel next-panel">
+            <div class="panel-head">
+              <div><p class="eyebrow">SIGUIENTE PASO</p><h3>Tu planificación</h3></div>
+              <button class="text-btn" data-page="planner">Ver semana →</button>
+            </div>
+            <div id="dashboardPlan" class="plan-preview"></div>
+          </article>
+          <article class="panel quote-panel">
+            <div class="quote-mark">“</div>
+            <p id="dailyQuote">La constancia se construye con pequeños pasos.</p>
+            <span>— RECORDATORIO GYMCORE</span>
+            <div class="quote-decoration">✳</div>
+          </article>
+        </div>
+      </section>
+
+      <section class="page" id="page-routines">
+        <div class="page-title-row">
+          <div><p class="eyebrow">ORGANIZA TU ENTRENAMIENTO</p><h1>Mis rutinas</h1><p class="muted">Crea sesiones que puedas adaptar a tus preferencias.</p></div>
+          <button class="btn btn-primary" id="newRoutineBtn">＋ Crear rutina</button>
+        </div>
+        <div class="toolbar">
+          <div class="search-box"><span>⌕</span><input id="routineSearch" placeholder="Buscar una rutina..."></div>
+          <span class="muted tiny" id="routineCount">0 rutinas</span>
+        </div>
+        <div class="routine-grid" id="routineGrid"></div>
+      </section>
+
+      <section class="page" id="page-workout">
+        <div class="page-title-row">
+          <div><p class="eyebrow">REGISTRA TU SESIÓN</p><h1>Entrenamiento</h1><p class="muted">Sigue tu rutina y guarda tus resultados.</p></div>
+          <span class="pill pill-green">SESIÓN ACTIVA</span>
+        </div>
+        <div class="workout-layout">
+          <div class="panel workout-main">
+            <div class="panel-head"><div><p class="eyebrow">PREPARACIÓN</p><h3>Elige una rutina</h3></div></div>
+            <div class="form-row"><label for="workoutRoutine">Rutina disponible</label><select id="workoutRoutine"></select></div>
+            <div class="form-row">
+              <label for="workoutType">Enfoque de la sesión</label>
+              <select id="workoutType"><option>General</option><option>Fuerza</option><option>Hipertrofia</option><option>Híbrido</option></select>
+            </div>
+            <div class="warmup-box">
+              <span class="warmup-icon">✦</span>
+              <div><strong>Antes de comenzar</strong><p>Dedica unos minutos a movimientos suaves y movilidad de las zonas que trabajarás. Ajusta la sesión a cómo te sientes hoy.</p></div>
+            </div>
+            <button class="btn btn-primary full-btn" id="startWorkoutBtn">Comenzar entrenamiento →</button>
+            <div id="activeWorkout" class="active-workout hidden"></div>
+          </div>
+          <aside class="panel timer-panel">
+            <p class="eyebrow">DESCANSO</p><h3>Temporizador</h3>
+            <div class="timer-ring"><div><strong id="timerDisplay">01:30</strong><span>MIN : SEG</span></div></div>
+            <div class="timer-controls"><button class="btn btn-secondary" id="timerStart">Iniciar</button><button class="btn btn-ghost" id="timerReset">Reiniciar</button></div>
+            <div class="timer-adjust"><button class="icon-btn" id="timerMinus">−30</button><span>segundos</span><button class="icon-btn" id="timerPlus">+30</button></div>
+            <label class="sound-toggle"><input type="checkbox" id="soundToggle"> Alerta sonora</label>
+            <p class="muted tiny center">Puedes ajustar el descanso según tu sesión.</p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="page" id="page-planner">
+        <div class="page-title-row">
+          <div><p class="eyebrow">ORGANIZA TUS DÍAS</p><h1>Plan semanal</h1><p class="muted">Distribuye tus actividades de forma flexible.</p></div>
+          <button class="btn btn-primary" id="addPlanBtn">＋ Añadir actividad</button>
+        </div>
+        <div class="week-strip" id="weekStrip"></div>
+        <div class="planner-list" id="plannerList"></div>
+        <div class="info-note">✦ Recuerda dejar espacio para descansar y ajustar tu planificación cuando lo necesites.</div>
+      </section>
+
+      <section class="page" id="page-library">
+        <div class="page-title-row">
+          <div><p class="eyebrow">CONOCE LOS MOVIMIENTOS</p><h1>Biblioteca</h1><p class="muted">Explora ejercicios y sus principales características.</p></div>
+          <span class="pill">15 EJERCICIOS</span>
+        </div>
+        <div class="library-tools">
+          <div class="search-box"><span>⌕</span><input id="exerciseSearch" placeholder="Buscar ejercicio o músculo..."></div>
+          <select id="muscleFilter"><option value="">Todos los músculos</option><option>Pecho</option><option>Espalda</option><option>Piernas</option><option>Hombros</option><option>Brazos</option><option>Core</option><option>Cardio</option></select>
+          <select id="equipmentFilter"><option value="">Todo el equipo</option><option>Barra</option><option>Mancuernas</option><option>Peso corporal</option><option>Máquina</option><option>Cardio</option></select>
+        </div>
+        <div class="exercise-grid" id="exerciseGrid"></div>
+      </section>
+
+      <section class="page" id="page-progress">
+        <div class="page-title-row">
+          <div><p class="eyebrow">MIRA LO QUE HAS REGISTRADO</p><h1>Mi progreso</h1><p class="muted">Tus datos muestran tu recorrido, no una competencia.</p></div>
+        </div>
+        <div class="stats-grid progress-stats">
+          <article class="stat-card"><div class="stat-icon purple">◉</div><span class="stat-label">Sesiones</span><strong id="progressSessions">0</strong><small>Registradas</small></article>
+          <article class="stat-card"><div class="stat-icon green">◷</div><span class="stat-label">Minutos</span><strong id="progressMinutes">0</strong><small>Acumulados</small></article>
+          <article class="stat-card"><div class="stat-icon orange">✦</div><span class="stat-label">Rutinas</span><strong id="progressRoutines">0</strong><small>Guardadas</small></article>
+        </div>
+        <div class="panel chart-panel">
+          <div class="panel-head"><div><p class="eyebrow">ÚLTIMOS 7 DÍAS</p><h3>Actividad semanal</h3></div><span class="pill">SESIONES</span></div>
+          <div class="bar-chart" id="activityChart"></div>
+        </div>
+        <div class="panel history-panel">
+          <div class="panel-head"><div><p class="eyebrow">TU RECORRIDO</p><h3>Historial reciente</h3></div></div>
+          <div id="historyList"></div>
+        </div>
+      </section>
+
+      <section class="page" id="page-nutrition">
+        <div class="page-title-row">
+          <div><p class="eyebrow">REGISTRO INFORMATIVO</p><h1>Nutrición y agua</h1><p class="muted">Lleva un registro sencillo de lo que consumes.</p></div>
+        </div>
+        <div class="nutrition-grid">
+          <div class="panel water-panel">
+            <div class="panel-head"><div><p class="eyebrow">HIDRATACIÓN</p><h3>Agua de hoy</h3></div><span class="water-drop">◒</span></div>
+            <div class="water-number"><strong id="waterTotal">0</strong><span>ml registrados</span></div>
+            <div class="progress-track"><div id="waterProgress"></div></div>
+            <div class="water-actions"><button class="btn btn-secondary" data-water="250">＋ 250 ml</button><button class="btn btn-ghost" data-water="500">＋ 500 ml</button></div>
+            <p class="muted tiny">Registro orientativo. Las necesidades pueden variar.</p>
+          </div>
+          <div class="panel food-panel">
+            <div class="panel-head"><div><p class="eyebrow">REGISTRO DIARIO</p><h3>Alimentos</h3></div><button class="text-btn" id="addFoodBtn">＋ Agregar</button></div>
+            <div id="foodList"></div>
+          </div>
+        </div>
+        <div class="info-note">La información nutricional es orientativa y no sustituye el acompañamiento de un profesional de salud.</div>
+      </section>
+
+      <section class="page" id="page-profile">
+        <div class="page-title-row">
+          <div><p class="eyebrow">PERSONALIZA TU ESPACIO</p><h1>Perfil y ajustes</h1><p class="muted">Administra tus preferencias.</p></div>
+        </div>
+        <div class="panel profile-panel">
+          <div class="profile-banner">
+            <div class="avatar profile-avatar" id="profileAvatar">U</div>
+            <div><h3 id="profileDisplayName">Usuario</h3><p class="muted">Mi perfil GymCore</p></div>
+          </div>
+          <form id="profileForm">
+            <div class="form-grid">
+              <div class="form-row"><label for="profileName">Nombre</label><input id="profileName" maxlength="30" placeholder="Tu nombre"></div>
+              <div class="form-row"><label for="profileLevel">Nivel</label><select id="profileLevel"><option>Principiante</option><option>Intermedio</option><option>Avanzado</option></select></div>
+              <div class="form-row"><label for="profileFocus">Especialización</label><select id="profileFocus"><option>Mixto</option><option>Calistenia</option><option>Pesas</option></select></div>
+              <div class="form-row"><label for="profileCardio">Preferencia de cardio</label><select id="profileCardio"><option>Flexible</option><option>Caminata</option><option>Bicicleta</option><option>Otro</option></select></div>
+            </div>
+            <div class="form-row"><label for="profileGoal">Objetivo personal</label><select id="profileGoal"><option>Bienestar general</option><option>Aprender movimientos</option><option>Mejorar resistencia</option><option>Desarrollar fuerza</option><option>Crear constancia</option></select></div>
+            <button class="btn btn-primary" type="submit">Guardar perfil</button>
+          </form>
+          <hr>
+          <div class="settings-row"><div><strong>Apariencia</strong><p class="muted tiny">Alternar entre tema claro y oscuro.</p></div><button class="btn btn-secondary" id="profileTheme">Cambiar tema</button></div>
+          <div class="settings-row"><div><strong>Restablecer datos de demostración</strong><p class="muted tiny">Elimina tus registros locales y vuelve al estado inicial.</p></div><button class="btn btn-danger" id="resetDataBtn">Restablecer</button></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="modalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head"><h3 id="modalTitle">Nuevo registro</h3><button class="icon-btn" id="modalClose" aria-label="Cerrar">×</button></div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+  <div class="toast-container" id="toastContainer"></div>
+  <script src="app.js"></script>
+</body>
+</html>
